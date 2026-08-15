@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osama Alashri — Gameplay Programmer &amp; Game Developer</title>
+<meta name="description" content="The interactive game-development portfolio of Osama Alashri: Unity gameplay systems, C# tools, and real-time graphics in C++ and OpenGL.">
+<meta name="theme-color" content="#1e1e1e">
+<meta property="og:title" content="Osama Alashri — Game Developer">
+<meta property="og:description" content="Unity gameplay systems, C# tools, and real-time graphics — presented as an interactive manga.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://osama2alashry.github.io/">
+<meta property="og:image" content="https://osama2alashry.github.io/assets/traffy-gameplay.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Bricolage+Grotesque:wght@400;800&family=Comic+Neue:wght@700&family=Permanent+Marker&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<!-- StPageFlip: real soft page-curl flipbook engine -->
+<script src="assets/page-flip.browser.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Bricolage Grotesque',sans-serif;background:#e6e6e6;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+.page-shell{max-width:1100px;margin:0 auto;background:#f9f9f9;box-shadow:0 0 0 4px #000;}
+
+/* ===== Chrome ===== */
+nav{background:#f9f9f9;border-bottom:4px solid #000;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:0.02em;color:#000;}
+.nav-links{display:flex;gap:1.5rem;align-items:center;}
+.nav-links a{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:#000;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;}
+.nav-links a:hover{text-decoration:underline;}
+.subscribe-btn{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;background:#000;color:#fff;border:3px solid #000;padding:7px 16px;cursor:pointer;letter-spacing:0.08em;text-transform:uppercase;transition:transform 0.1s,box-shadow 0.1s;}
+.subscribe-btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 #000;}
+.subscribe-btn:active{transform:translate(2px,2px);box-shadow:none;}
+.chapter-strip{border-bottom:4px solid #000;background:#000;color:#fff;padding:6px 1.5rem;display:flex;align-items:center;gap:1.5rem;}
+.chapter-label{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;}
+.chapter-sep{width:4px;height:4px;background:#fff;flex-shrink:0;}
+footer{border-top:4px solid #000;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;background-image:radial-gradient(circle,#ccc 1px,transparent 1px);background-size:6px 6px;background-color:#f0f0f0;flex-wrap:wrap;gap:0.5rem;}
+.footer-logo{font-family:'Anton',sans-serif;font-size:20px;color:#000;}
+.footer-links{display:flex;gap:1.25rem;}
+.footer-links a{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;color:#000;text-decoration:none;text-transform:uppercase;letter-spacing:0.08em;cursor:pointer;}
+.footer-copy{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:500;color:#555;text-transform:uppercase;letter-spacing:0.05em;}
+
+/* ===== Reader stage ===== */
+.reader{
+  border-bottom:4px solid #000;
+  padding:3rem 1.5rem 3.25rem;
+  background-color:#2a2a2a;
+  background-image:radial-gradient(circle at 50% 0%,#3a3a3a,#1e1e1e 70%);
+  display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+}
+/* book sizing: width must fit inside the reader's content box (page-shell - padding)
+   or the full-width clip overflows and the spread can't centre. */
+.book-clip{overflow:hidden;margin:0 auto;transition:width .8s cubic-bezier(.33,0,.3,1),transform .25s ease,box-shadow .25s ease;}
+.book-clip.is-closed{cursor:pointer;}                      /* closed-book hover affordance */
+.book-clip.is-closed:hover{transform:scale(1.025);box-shadow:0 24px 50px rgba(0,0,0,.55);}
+/* camera pan: matches StPageFlip flippingTime so the view recentres as the page turns */
+.book-wrap{width:min(92vw,950px);transition:transform .8s cubic-bezier(.33,0,.3,1);will-change:transform;}
+.flip-book{margin:0 auto;}
+/* StPageFlip page surfaces */
+.page{background:#f9f9f9;overflow:hidden;display:flex;}
+.page .page-inner{flex:1;display:flex;width:100%;height:100%;}
+.page-cover{background:#1b1b1b;}
+.page .shadow-edge{}        /* reserved */
+
+/* ===== Comic page content ===== */
+.cpage{width:100%;height:100%;display:flex;flex-direction:column;background:#f9f9f9;border:3px solid #000;}
+.cstrip{background:#000;color:#fff;padding:6px 11px;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;flex-shrink:0;}
+.cbody{padding:13px 13px 0;flex:1;display:flex;flex-direction:column;gap:9px;overflow:hidden;}
+.ctitle{font-family:'Anton',sans-serif;font-size:clamp(18px,4.6vw,28px);line-height:.92;letter-spacing:.02em;color:#000;}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;}
+.ctag{font-family:'Space Grotesk',sans-serif;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border:2px solid #000;padding:2px 6px;}
+.cdesc{font-family:'Comic Neue',cursive;font-weight:700;font-size:clamp(10px,2.4vw,12px);line-height:1.42;color:#222;}
+.cmeta{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:2px;}
+.cmeta li{display:flex;justify-content:space-between;gap:8px;border-bottom:2px dotted #cfcfcf;padding-bottom:5px;}
+.cmeta b{font-family:'Space Grotesk',sans-serif;font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#666;}
+.cmeta span{font-family:'Comic Neue',cursive;font-weight:700;font-size:11px;color:#222;text-align:right;}
+.cph{border:3px dashed #b3b3b3;background-color:#e9e9e9;background-image:repeating-linear-gradient(135deg,#dedede 0 9px,#e9e9e9 9px 18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8a8a8a;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:9px;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:5px;}
+.cshots{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:30%;flex-shrink:0;}
+.cshots .cph{height:100%;}
+.cshot{height:100%;overflow:hidden;border:3px solid #000;background:#111;}
+.cshot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;}
+.cph.cvideo{flex:1;min-height:80px;}
+.meta-link{color:#000;text-decoration-thickness:2px;text-underline-offset:2px;}
+.action-card{flex:1;min-height:80px;border:3px solid #000;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:background .15s,color .15s,transform .15s;}
+.action-card:hover,.action-card:focus-visible{background:#ff0000;color:#fff;transform:translate(-2px,-2px);outline:3px solid #000;outline-offset:2px;}
+.system-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;}
+.system-card{border:3px solid #000;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.system-card img{width:42px;height:42px;object-fit:contain;image-rendering:auto;}
+.system-card strong{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.03em;}
+.pipeline{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center;}
+.pipe-step{border:3px solid #000;padding:8px 10px;background:#fff;display:flex;align-items:center;justify-content:space-between;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+.pipe-step::after{content:'↓';font-family:'Anton',sans-serif;font-size:18px;color:#ff0000;}
+.pipe-step:last-child{background:#111;color:#fff;}
+.pipe-step:last-child::after{content:'✓';}
+.avatar-panel{flex:1;min-height:90px;border:3px solid #000;background:#111;overflow:hidden;position:relative;}
+.avatar-panel img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);display:block;}
+.avatar-panel span{position:absolute;left:8px;bottom:8px;background:#fff;border:2px solid #000;padding:4px 7px;font-family:'Bangers',cursive;font-size:13px;letter-spacing:.05em;transform:rotate(-2deg);}
+.cfoot{border-top:3px solid #000;margin-top:auto;padding:6px 11px;display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;}
+.cnum{font-family:'Anton',sans-serif;font-size:14px;}
+.bubble{position:relative;align-self:flex-start;background:#fff;border:3px solid #000;border-radius:13px;padding:9px 13px;font-family:'Bangers',cursive;font-size:15px;letter-spacing:1px;color:#000;margin-top:6px;}
+.bubble::after{content:"";position:absolute;left:22px;bottom:-12px;width:0;height:0;border:6px solid transparent;border-top-color:#000;}
+
+/* board (cover) faces */
+.boardpage{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;
+  background:repeating-linear-gradient(0deg,#1c1c1c 0 3px,#212121 3px 6px),#1b1b1b;color:#e8e8e8;border:3px solid #000;}
+.boardpage .big{font-family:'Anton',sans-serif;font-size:clamp(22px,6vw,40px);letter-spacing:.04em;color:#fff;}
+.boardpage .small{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9a9a9a;}
+.boardpage .mark{font-family:'Permanent Marker',cursive;font-size:18px;color:#FF0000;transform:rotate(-6deg);}
+.cover-art{width:100%;height:100%;border:3px solid #000;background:#fff;}
+.endpaper{width:100%;height:100%;background:#1b1b1b;background-image:repeating-linear-gradient(0deg,#1c1c1c 0 3px,#212121 3px 6px);display:flex;align-items:center;justify-content:center;}
+.endpaper span{display:none;}
+
+/* ===== Controls ===== */
+.controls{display:flex;gap:1rem;align-items:center;}
+.flip-btn{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;background:#f9f9f9;color:#000;border:3px solid #000;padding:8px 16px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:transform 0.1s,box-shadow 0.1s;}
+.flip-btn:hover:not(:disabled){transform:translate(-3px,-3px);box-shadow:5px 5px 0 #000;}
+.flip-btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:none;}
+.flip-btn:disabled{opacity:.3;cursor:default;}
+.page-ind{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.06em;min-width:150px;text-align:center;color:#f0f0f0;}
+.hint{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:.08em;color:#9a9a9a;text-transform:uppercase;}
+@media (max-width:640px){
+  .page-shell{box-shadow:none;}
+  nav{height:54px;padding:0 .8rem;}
+  .logo{font-size:20px;}
+  .nav-links{gap:.55rem;}
+  .nav-links a{display:none;}
+  .subscribe-btn{padding:6px 10px;}
+  .chapter-strip{padding:6px .8rem;gap:.65rem;overflow:hidden;white-space:nowrap;}
+  .chapter-strip .chapter-sep:nth-of-type(2),.chapter-strip .chapter-label:last-child{display:none;}
+  .reader{padding:1.25rem .35rem 1.5rem;gap:1rem;}
+  .book-wrap{width:min(96vw,950px);}
+  .controls{gap:.4rem;width:100%;justify-content:center;}
+  .flip-btn{font-size:10px;padding:7px 10px;}
+  .page-ind{min-width:92px;font-size:13px;}
+  .hint{text-align:center;padding:0 1rem;}
+  footer{padding:1rem .8rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}
+}
+</style>
+</head>
+<body>
+
+<h2 class="sr-only">OSAMA — The Game Dev. A manga-style portfolio as a comic book with real page-curl turns. Drag a page corner, use the Prev / Next buttons, or the arrow keys.</h2>
+
+<div class="page-shell">
+
+  <nav>
+    <div class="logo">OSAMA<span style="color:#FF0000;">.</span>DEV</div>
+    <div class="nav-links">
+      <a data-goto="0">COVER</a>
+      <a data-goto="1">PROJECTS</a>
+      <a data-goto="7">CONTACT</a>
+      <button class="subscribe-btn" data-goto="7">HIRE ME</button>
+    </div>
+  </nav>
+
+  <div class="chapter-strip">
+    <span class="chapter-label">VOL. 01 — THE PORTFOLIO</span>
+    <div class="chapter-sep"></div>
+    <span class="chapter-label">A GAME DEV STORY</span>
+    <div class="chapter-sep"></div>
+    <span class="chapter-label">TURN THE PAGE →</span>
+  </div>
+
+  <!-- ================= COMIC BOOK ================= -->
+  <div class="reader">
+    <div class="book-clip">
+    <div class="book-wrap">
+      <div class="flip-book" id="book">
+
+        <!-- COVER -->
+        <div class="page page-cover" data-density="soft">
+          <div class="page-inner">
+            <div class="cover-art">
+              <svg viewBox="0 0 950 1230" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;">
+                <defs>
+                  <pattern id="dl" patternUnits="userSpaceOnUse" width="7" height="7"><rect width="7" height="7" fill="#ececec"/><circle cx="3.5" cy="3.5" r="1" fill="#bbb"/></pattern>
+                  <pattern id="ph" patternUnits="userSpaceOnUse" width="22" height="22"><rect width="22" height="22" fill="#e9e9e9"/><path d="M0,22 L22,0" stroke="#dcdcdc" stroke-width="6"/></pattern>
+                  <clipPath id="cT"><polygon points="80,65 900,65 900,303 80,531"/></clipPath>
+                  <clipPath id="c3"><polygon points="80,549 515,428 515,790 80,868"/></clipPath>
+                  <clipPath id="c4"><polygon points="535,422 900,321 900,855 535,855"/></clipPath>
+                  <clipPath id="c5"><polygon points="80,886 515,808 515,1145 80,1145"/></clipPath>
+                  <clipPath id="c6"><polygon points="535,875 900,875 900,1145 535,1145"/></clipPath>
+                </defs>
+                <rect width="950" height="1230" fill="#fff"/>
+                <g clip-path="url(#cT)">
+                  <rect x="80" y="65" width="820" height="466" fill="#fff"/>
+                  <polygon points="80,65 300,65 80,200" fill="url(#dl)" opacity="0.5"/>
+                  <polygon points="900,303 900,160 700,303" fill="url(#dl)" opacity="0.5"/>
+                  <path d="M250,120 L735,112 L742,252 L244,260 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M256,127 L729,120 L735,245 L250,252 Z" fill="none" stroke="#000" stroke-width="1.5" opacity="0.5"/>
+                  <text x="495" y="225" text-anchor="middle" font-family="'Permanent Marker',cursive" font-size="112" letter-spacing="6" fill="#000">OSAMA</text>
+                  <text x="495" y="320" text-anchor="middle" font-family="'Bangers',cursive" font-size="34" letter-spacing="3" fill="#000">— THE GAME DEV —</text>
+                  <text x="800" y="430" text-anchor="middle" font-family="'Bangers',cursive" font-size="40" fill="#000" transform="rotate(-12,800,430)">PRESS START!</text>
+                  <line x1="700" y1="455" x2="745" y2="445" stroke="#000" stroke-width="3"/>
+                  <line x1="705" y1="470" x2="748" y2="462" stroke="#000" stroke-width="3"/>
+                </g>
+                <polygon points="80,65 900,65 900,303 80,531" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="miter"/>
+                <g clip-path="url(#c3)">
+                  <image x="80" y="428" width="435" height="440" href="assets/portrait-panel.jpg" preserveAspectRatio="xMidYMid slice"/>
+                </g>
+                <polygon points="80,549 515,428 515,790 80,868" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="miter"/>
+                <g clip-path="url(#c4)">
+                  <image x="535" y="321" width="365" height="534" href="assets/code-panel.png" preserveAspectRatio="xMidYMid slice"/>
+                </g>
+                <polygon points="535,422 900,321 900,855 535,855" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="miter"/>
+                <g clip-path="url(#c5)">
+                  <rect x="80" y="808" width="435" height="337" fill="#fff"/>
+                  <g stroke="#000" stroke-width="2" opacity="0.5"><line x1="297" y1="976" x2="90" y2="820"/><line x1="297" y1="976" x2="220" y2="812"/><line x1="297" y1="976" x2="380" y2="812"/><line x1="297" y1="976" x2="505" y2="825"/><line x1="297" y1="976" x2="510" y2="940"/><line x1="297" y1="976" x2="505" y2="1060"/><line x1="297" y1="976" x2="400" y2="1135"/><line x1="297" y1="976" x2="200" y2="1135"/><line x1="297" y1="976" x2="90" y2="1060"/><line x1="297" y1="976" x2="88" y2="930"/></g>
+                  <ellipse cx="297" cy="960" rx="150" ry="95" fill="#fff"/>
+                  <text x="297" y="985" text-anchor="middle" font-family="'Bangers',cursive" font-size="92" letter-spacing="2" fill="#FF0000" stroke="#000" stroke-width="2">BUG!?</text>
+                  <g transform="translate(300,1075)"><ellipse cx="0" cy="0" rx="26" ry="18" fill="#111"/><line x1="0" y1="-18" x2="0" y2="18" stroke="#fff" stroke-width="2"/><circle cx="0" cy="-22" r="9" fill="#111"/><line x1="-6" y1="-30" x2="-12" y2="-40" stroke="#111" stroke-width="2.5"/><line x1="6" y1="-30" x2="12" y2="-40" stroke="#111" stroke-width="2.5"/><line x1="-24" y1="-6" x2="-40" y2="-14" stroke="#111" stroke-width="2.5"/><line x1="-26" y1="2" x2="-44" y2="2" stroke="#111" stroke-width="2.5"/><line x1="-24" y1="10" x2="-40" y2="18" stroke="#111" stroke-width="2.5"/><line x1="24" y1="-6" x2="40" y2="-14" stroke="#111" stroke-width="2.5"/><line x1="26" y1="2" x2="44" y2="2" stroke="#111" stroke-width="2.5"/><line x1="24" y1="10" x2="40" y2="18" stroke="#111" stroke-width="2.5"/></g>
+                </g>
+                <polygon points="80,886 515,808 515,1145 80,1145" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="miter"/>
+                <g clip-path="url(#c6)">
+                  <rect x="535" y="875" width="365" height="270" fill="#fff"/>
+                  <g stroke="#000" stroke-width="2" opacity="0.35"><line x1="717" y1="1010" x2="545" y2="882"/><line x1="717" y1="1010" x2="650" y2="878"/><line x1="717" y1="1010" x2="790" y2="878"/><line x1="717" y1="1010" x2="897" y2="884"/><line x1="717" y1="1010" x2="898" y2="1000"/><line x1="717" y1="1010" x2="895" y2="1140"/><line x1="717" y1="1010" x2="600" y2="1142"/><line x1="717" y1="1010" x2="540" y2="1090"/><line x1="717" y1="1010" x2="538" y2="965"/></g>
+                  <text x="717" y="915" text-anchor="middle" font-family="'Bangers',cursive" font-size="42" letter-spacing="1" fill="#FF0000" stroke="#000" stroke-width="2.5" transform="rotate(-4,717,915)">FORCE PUSH!!</text>
+                  <rect x="558" y="932" width="318" height="150" rx="9" fill="#1b1b1b" stroke="#000" stroke-width="4"/>
+                  <path d="M560,944 a8,8 0 0 1 8,-8 h298 a8,8 0 0 1 8,8 v14 h-322 Z" fill="#333"/>
+                  <circle cx="578" cy="951" r="4.5" fill="#ff5f56"/><circle cx="594" cy="951" r="4.5" fill="#ffbd2e"/><circle cx="610" cy="951" r="4.5" fill="#27c93f"/>
+                  <text x="717" y="955" text-anchor="middle" font-family="monospace" font-size="10" fill="#bbb">osama/game-dev — bash</text>
+                  <text x="574" y="990" font-family="monospace" font-size="13" fill="#7de07d">$ <tspan fill="#fff">git push origin main --force</tspan></text>
+                  <text x="574" y="1011" font-family="monospace" font-size="12" fill="#aaa">Writing objects: 100% (247/247)</text>
+                  <text x="574" y="1035" font-family="monospace" font-size="13" fill="#FF0000">+ main -&gt; main (forced update)</text>
+                  <text x="574" y="1057" font-family="monospace" font-size="12" fill="#7de07d">done. history rewritten.</text>
+                  <text x="717" y="1120" text-anchor="middle" font-family="'Comic Neue',cursive" font-weight="700" font-size="17" fill="#000">...he pushed straight to main.</text>
+                </g>
+                <polygon points="535,875 900,875 900,1145 535,1145" fill="none" stroke="#000" stroke-width="6" stroke-linejoin="miter"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1 · Project 01 info (left) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 01</span><span>Featured</span></div>
+          <div class="cbody">
+            <h3 class="ctitle">Traffy</h3>
+            <div class="ctags"><span class="ctag">Game</span><span class="ctag">Unity / C#</span><span class="ctag">2024</span></div>
+            <p class="cdesc">A physics-based driving game where players navigate a procedurally generated city while obeying traffic rules to reach randomized endpoints. Features real-time A* pathfinding, dynamic rule validation, and mobile touch controls.</p>
+            <ul class="cmeta">
+              <li><b>Role</b><span>Solo Developer</span></li>
+              <li><b>Stack</b><span>Unity · C# · WheelColliders</span></li>
+              <li><b>Year</b><span>2024</span></li>
+              <li><b>Source</b><span><a class="meta-link" href="https://github.com/osama2alashry/Traffy" target="_blank" rel="noreferrer">GitHub ↗</a></span></li>
+            </ul>
+          </div>
+          <div class="cfoot"><span>Osama — The Game Dev</span><span class="cnum">01</span></div>
+        </div></div></div>
+
+        <!-- 2 · Project 01 visuals (right) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 01 · Panels</span><span>Demo</span></div>
+          <div class="cbody">
+            <div class="cshots">
+              <div class="cshot"><img src="assets/traffy-menu.png" alt="Traffy main menu running in Unity 6"></div>
+              <div class="cshot"><img src="assets/traffy-gameplay.png" alt="Traffy city driving gameplay"></div>
+            </div>
+            <a class="action-card" href="https://github.com/osama2alashry/Traffy" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> Explore Traffy on GitHub</a>
+          </div>
+          <div class="cfoot"><span>Procedural streets · Live rules</span><span class="cnum">02</span></div>
+        </div></div></div>
+
+        <!-- 3 · Project 02 info (left) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 02</span><span>Case Study</span></div>
+          <div class="cbody">
+            <h3 class="ctitle">Andean Dissonance</h3>
+            <div class="ctags"><span class="ctag">Game</span><span class="ctag">Unity 6</span><span class="ctag">C#</span></div>
+            <p class="cdesc">A team-built third-person survival game. I developed and tested core player systems including health, healing, respawning, inventory inspection, flashlight behavior, noise, and whistle interactions.</p>
+            <ul class="cmeta">
+              <li><b>Role</b><span>Gameplay Programmer</span></li>
+              <li><b>Stack</b><span>Unity 6 · C# · URP</span></li>
+              <li><b>Year</b><span>2026</span></li>
+              <li><b>Source</b><span><a class="meta-link" href="https://github.com/gamecrafters-collective/09_andean_dissonance" target="_blank" rel="noreferrer">GitHub ↗</a></span></li>
+            </ul>
+          </div>
+          <div class="cfoot"><span>Osama — The Game Dev</span><span class="cnum">03</span></div>
+        </div></div></div>
+
+        <!-- 4 · Project 02 visuals (right) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 02 · Panels</span><span>Demo</span></div>
+          <div class="cbody">
+            <div class="system-grid">
+              <div class="system-card"><img src="assets/andean-coca-leaf.png" alt=""><strong>Survival</strong>Health · Healing · Respawn</div>
+              <div class="system-card"><img src="assets/andean-flashlight.png" alt=""><strong>Exploration</strong>Flashlight · Noise · Whistle</div>
+              <div class="system-card"><img src="assets/andean-pistol.png" alt=""><strong>Inventory</strong>Pickups · Inspection · Items</div>
+              <div class="system-card"><span style="font-family:'Anton',sans-serif;font-size:34px;color:#ff0000;">✓</span><strong>Quality</strong>Unity Editor Tests</div>
+            </div>
+            <a class="action-card" href="https://github.com/gamecrafters-collective/09_andean_dissonance" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> View the Team Project</a>
+          </div>
+          <div class="cfoot"><span>Player systems · Tested in editor</span><span class="cnum">04</span></div>
+        </div></div></div>
+
+        <!-- 5 · Project 03 info (left) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 03</span><span>Experiment</span></div>
+          <div class="cbody">
+            <h3 class="ctitle">ScarDue</h3>
+            <div class="ctags"><span class="ctag">Graphics</span><span class="ctag">C++17</span><span class="ctag">OpenGL</span></div>
+            <p class="cdesc">A real-time 3D renderer built from the graphics pipeline up. It loads textured models and implements camera controls, lighting, normal and parallax mapping, MSAA, bloom, gamma correction, and framebuffer post-processing.</p>
+            <ul class="cmeta">
+              <li><b>Role</b><span>Creator</span></li>
+              <li><b>Stack</b><span>C++ · OpenGL · GLSL</span></li>
+              <li><b>Tech</b><span>GLFW · GLAD · GLM</span></li>
+              <li><b>Source</b><span><a class="meta-link" href="https://github.com/osama2alashry/ScarDue" target="_blank" rel="noreferrer">GitHub ↗</a></span></li>
+            </ul>
+          </div>
+          <div class="cfoot"><span>Osama — The Game Dev</span><span class="cnum">05</span></div>
+        </div></div></div>
+
+        <!-- 6 · Project 03 visuals (right) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Project 03 · Panels</span><span>Demo</span></div>
+          <div class="cbody">
+            <div class="pipeline" aria-label="ScarDue render pipeline">
+              <div class="pipe-step"><span>01 · Model + Texture Loading</span></div>
+              <div class="pipe-step"><span>02 · Vertex / Geometry / Fragment Shaders</span></div>
+              <div class="pipe-step"><span>03 · HDR Framebuffers + Ping-Pong Blur</span></div>
+              <div class="pipe-step"><span>04 · Bloom + Gamma-Correct Output</span></div>
+            </div>
+            <a class="action-card" href="https://github.com/osama2alashry/ScarDue" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> Read the Renderer Source</a>
+          </div>
+          <div class="cfoot"><span>From triangles to post-processing</span><span class="cnum">06</span></div>
+        </div></div></div>
+
+        <!-- 7 · Contact intro (left) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Contact</span><span>Outro</span></div>
+          <div class="cbody">
+            <h3 class="ctitle">Thanks for Reading</h3>
+            <p class="cdesc">That's the volume. Got a project, a bug, or a force-push horror story? The next page has the details.</p>
+            <div class="bubble">LET'S BUILD SOMETHING!</div>
+            <div class="avatar-panel"><img src="assets/osama-avatar.jpg" alt="Osama Alashri"><span>OSAMA “SAM” ALASHRI</span></div>
+          </div>
+          <div class="cfoot"><span>Osama — The Game Dev</span><span class="cnum">07</span></div>
+        </div></div></div>
+
+        <!-- 8 · Contact details (right) -->
+        <div class="page"><div class="page-inner"><div class="cpage">
+          <div class="cstrip"><span>Contact</span><span>Last Page</span></div>
+          <div class="cbody">
+            <h3 class="ctitle">Let's Talk</h3>
+            <ul class="cmeta">
+              <li><b>Email</b><span><a class="meta-link" href="mailto:osama2alashry@gmail.com">osama2alashry@gmail.com</a></span></li>
+              <li><b>GitHub</b><span><a class="meta-link" href="https://github.com/osama2alashry" target="_blank" rel="noreferrer">@osama2alashry ↗</a></span></li>
+              <li><b>Focus</b><span>Gameplay · Tools · Graphics</span></li>
+              <li><b>Status</b><span>Open to opportunities</span></li>
+            </ul>
+            <p class="cdesc">Have a game idea, a gameplay system that needs building, or a graphics problem worth solving? Send me a message.</p>
+          </div>
+          <div class="cfoot"><span>Start the next chapter</span><span class="cnum">08</span></div>
+        </div></div></div>
+
+        <!-- 9 · BACK COVER (hard) -->
+        <div class="page page-cover" data-density="soft">
+          <div class="page-inner"><div class="boardpage">
+            <div class="mark">THE END</div>
+            <div class="big">OSAMA.DEV</div>
+            <div class="small">Vol. 01 · A Game Dev Story</div>
+          </div></div>
+        </div>
+
+      </div><!-- /#book -->
+    </div>
+    </div>
+
+    <div class="controls">
+      <button class="flip-btn" id="prevBtn">◀ Prev</button>
+      <span class="page-ind" id="pageInd">Cover</span>
+      <button class="flip-btn" id="nextBtn">Next ▶</button>
+    </div>
+    <div class="hint">Hover to peek · click or drag to turn · buttons · ← → keys</div>
+  </div>
+  <!-- ================= /COMIC BOOK ================= -->
+
+  <footer>
+    <div class="footer-logo">OSAMA.DEV</div>
+    <div class="footer-links">
+      <a data-goto="1">PROJECTS</a>
+      <a data-goto="7">CONTACT</a>
+      <a href="https://github.com/osama2alashry" target="_blank" rel="noreferrer">GITHUB</a>
+      <a href="mailto:osama2alashry@gmail.com">EMAIL</a>
+    </div>
+    <div class="footer-copy">© 2026 OSAMA — THE GAME DEV. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+</div>
+
+<script>
+window.addEventListener('load', function(){
+  const el       = document.getElementById('book');
+  const wrap     = document.querySelector('.book-wrap');
+  const clip     = document.querySelector('.book-clip');
+  const prevBtn  = document.getElementById('prevBtn');
+  const nextBtn  = document.getElementById('nextBtn');
+  const ind      = document.getElementById('pageInd');
+
+  const pageFlip = new St.PageFlip(el, {
+    width: 400,
+    height: 518,                 // ~ 950:1230 portrait ratio
+    size: 'stretch',
+    minWidth: 300,  maxWidth: 520,
+    minHeight: 380, maxHeight: 680,
+    maxShadowOpacity: 0.5,
+    showCover: true,             // cover/back-cover shown as single pages; no endpaper needed
+    drawShadow: true,
+    flippingTime: 800,
+    usePortrait: true,           // two-page spread on desktop, single page on mobile
+    autoSize: true,
+    mobileScrollSupport: false,
+    useMouseEvents: true,        // native hover peek (page pop-up) + drag/click to turn
+  });
+
+  pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+
+  function isPortrait(){
+    return !!(pageFlip.getOrientation && pageFlip.getOrientation() === 'portrait');
+  }
+  // Pages 0-9 (cover, 8 content pages, back cover). No endpapers.
+  function labelFor(i){
+    if(i <= 0) return 'Cover';
+    if(i >= 9) return 'Back Cover';
+    if(i <= 2) return 'Project 01';
+    if(i <= 4) return 'Project 02';
+    if(i <= 6) return 'Project 03';
+    return 'Contact';
+  }
+  function setLayout(open){
+    const full  = wrap.clientWidth;
+    const pw    = full / 2;
+    const count = pageFlip.getPageCount();
+    const i     = pageFlip.getCurrentPageIndex();
+    if(isPortrait()){ clip.style.width = ''; wrap.style.transform = 'translateX(0)'; return; }
+    if(open){                                   // mid-turn: reveal the whole book
+      clip.style.width = full + 'px';
+      wrap.style.transform = 'translateX(0)';
+    } else if(i <= 0){                          // cover: right-half only
+      clip.style.width = pw + 'px';
+      wrap.style.transform = 'translateX(-' + pw + 'px)';
+    } else if(i >= count - 1){                  // back cover: left-half only
+      clip.style.width = pw + 'px';
+      wrap.style.transform = 'translateX(0)';
+    } else {                                    // full spread
+      clip.style.width = full + 'px';
+      wrap.style.transform = 'translateX(0)';
+    }
+  }
+  function refresh(){
+    const count = pageFlip.getPageCount();
+    const i     = pageFlip.getCurrentPageIndex();
+    ind.textContent  = labelFor(i);
+    prevBtn.disabled = i <= 0;
+    nextBtn.disabled = i >= count - 1;
+    clip.classList.toggle('is-closed', i <= 0 || i >= count - 1);
+    setLayout(false);
+  }
+
+  pageFlip.on('flip', refresh);
+  pageFlip.on('changeState', function(e){
+    // IMPORTANT: ignore 'user_fold' (the hover peek) — resizing the clip on every
+    // peek is what made the page pop in/out. Only resize for real turns.
+    if(e.data === 'flipping') setLayout(true);
+    else if(e.data === 'read') setLayout(false);
+  });
+  pageFlip.on('changeOrientation', function(){ setLayout(false); refresh(); });
+  window.addEventListener('resize', function(){ setLayout(false); });
+
+  nextBtn.addEventListener('click', ()=> pageFlip.flipNext());
+  prevBtn.addEventListener('click', ()=> pageFlip.flipPrev());
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'ArrowRight') pageFlip.flipNext();
+    else if(e.key === 'ArrowLeft') pageFlip.flipPrev();
+  });
+  document.querySelectorAll('[data-goto]').forEach(a=>{
+    a.addEventListener('click', e=>{ e.preventDefault(); pageFlip.flip(parseInt(a.dataset.goto,10)); });
+  });
+
+  refresh();
+});
+</script>
+
+</body>
+</html>
