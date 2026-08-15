@@ -3,7 +3,7 @@
 An interactive manga-style portfolio featuring:
 
 - **Traffy** — a Unity driving game with procedural streets, A* navigation, and live traffic-rule validation
-- **Echoes of Asterion** — an original room-scale VR mystery concept built around hand tracking and spatial storytelling
+- **Ten Minutes Under** — an original psychological puzzle-game concept about escaping a salvia-induced reality loop
 - **ScarDue** — a C++17/OpenGL real-time renderer with shaders, bloom, and framebuffer post-processing
 
 The site is a static, dependency-light GitHub Pages project. The page-turn engine is vendored locally for reliable loading.
