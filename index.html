@@ -85,6 +85,9 @@ footer{border-top:4px solid #000;padding:1.25rem 1.5rem;display:flex;align-items
 .system-card{border:3px solid #000;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:8px;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:8px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
 .system-card img{width:42px;height:42px;object-fit:contain;image-rendering:auto;}
 .system-card strong{font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.03em;}
+.system-card .vr-glyph{font-family:'Bangers',cursive;font-size:29px;line-height:1;color:#ff0000;text-shadow:2px 2px 0 #000;}
+.concept-banner{min-height:58px;border:3px solid #000;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font-family:'Space Grotesk',sans-serif;font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.concept-banner strong{font-family:'Bangers',cursive;font-size:18px;letter-spacing:.08em;color:#ff0000;}
 .pipeline{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center;}
 .pipe-step{border:3px solid #000;padding:8px 10px;background:#fff;display:flex;align-items:center;justify-content:space-between;font-family:'Space Grotesk',sans-serif;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
 .pipe-step::after{content:'↓';font-family:'Anton',sans-serif;font-size:18px;color:#ff0000;}
@@ -264,16 +267,16 @@ footer{border-top:4px solid #000;padding:1.25rem 1.5rem;display:flex;align-items
 
         <!-- 3 · Project 02 info (left) -->
         <div class="page"><div class="page-inner"><div class="cpage">
-          <div class="cstrip"><span>Project 02</span><span>Case Study</span></div>
+          <div class="cstrip"><span>Project 02</span><span>VR Experience</span></div>
           <div class="cbody">
-            <h3 class="ctitle">Andean Dissonance</h3>
-            <div class="ctags"><span class="ctag">Game</span><span class="ctag">Unity 6</span><span class="ctag">C#</span></div>
-            <p class="cdesc">A team-built third-person survival game. I developed and tested core player systems including health, healing, respawning, inventory inspection, flashlight behavior, noise, and whistle interactions.</p>
+            <h3 class="ctitle">Echoes of Asterion</h3>
+            <div class="ctags"><span class="ctag">VR</span><span class="ctag">Sci-Fi Mystery</span><span class="ctag">Unity XR</span></div>
+            <p class="cdesc">A room-scale VR mystery aboard a derelict orbital archive. Players reshape recorded memories with hand-tracked gestures, bend light through fractured rooms, and awaken a station that remembers every choice.</p>
             <ul class="cmeta">
-              <li><b>Role</b><span>Gameplay Programmer</span></li>
-              <li><b>Stack</b><span>Unity 6 · C# · URP</span></li>
-              <li><b>Year</b><span>2026</span></li>
-              <li><b>Source</b><span><a class="meta-link" href="https://github.com/gamecrafters-collective/09_andean_dissonance" target="_blank" rel="noreferrer">GitHub ↗</a></span></li>
+              <li><b>Role</b><span>Creative &amp; Systems Design</span></li>
+              <li><b>Stack</b><span>Unity XR · OpenXR · C#</span></li>
+              <li><b>Format</b><span>Room-scale VR</span></li>
+              <li><b>Focus</b><span>Hands · Space · Story</span></li>
             </ul>
           </div>
           <div class="cfoot"><span>Osama — The Game Dev</span><span class="cnum">03</span></div>
@@ -284,14 +287,14 @@ footer{border-top:4px solid #000;padding:1.25rem 1.5rem;display:flex;align-items
           <div class="cstrip"><span>Project 02 · Panels</span><span>Demo</span></div>
           <div class="cbody">
             <div class="system-grid">
-              <div class="system-card"><img src="assets/andean-coca-leaf.png" alt=""><strong>Survival</strong>Health · Healing · Respawn</div>
-              <div class="system-card"><img src="assets/andean-flashlight.png" alt=""><strong>Exploration</strong>Flashlight · Noise · Whistle</div>
-              <div class="system-card"><img src="assets/andean-pistol.png" alt=""><strong>Inventory</strong>Pickups · Inspection · Items</div>
-              <div class="system-card"><span style="font-family:'Anton',sans-serif;font-size:34px;color:#ff0000;">✓</span><strong>Quality</strong>Unity Editor Tests</div>
+              <div class="system-card"><span class="vr-glyph" aria-hidden="true">✦</span><strong>Memory Weaving</strong>Grab · Split · Recombine</div>
+              <div class="system-card"><span class="vr-glyph" aria-hidden="true">◉</span><strong>Living Archive</strong>The station watches back</div>
+              <div class="system-card"><span class="vr-glyph" aria-hidden="true">⌁</span><strong>Spatial Echoes</strong>Follow sound through time</div>
+              <div class="system-card"><span class="vr-glyph" aria-hidden="true">△</span><strong>Diegetic Tools</strong>No menus · Just hands</div>
             </div>
-            <a class="action-card" href="https://github.com/gamecrafters-collective/09_andean_dissonance" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> View the Team Project</a>
+            <div class="concept-banner"><strong>The archive remembers you.</strong>Every recovered memory rewrites the next room.</div>
           </div>
-          <div class="cfoot"><span>Player systems · Tested in editor</span><span class="cnum">04</span></div>
+          <div class="cfoot"><span>Touch the past · Rewrite the future</span><span class="cnum">04</span></div>
         </div></div></div>
 
         <!-- 5 · Project 03 info (left) -->
